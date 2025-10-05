@@ -2,19 +2,31 @@ import "./index.css";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
+
 import App from "./App.tsx";
-import ThreadList from "./routes/ThreadList.tsx";
-import ThreadDetail from "./routes/ThreadDetail.tsx";
-import CreateThread from "./routes/CreateThread.tsx";
+
+// Alias page components to avoid name collisions and keep PascalCase usage
+import ThreadListPage from "./routes/ThreadList.tsx";
+import ThreadDetailPage from "./routes/ThreadDetail.tsx";
+import CreateThreadPage from "./routes/CreateThread.tsx";
+import RegisterPage from "./routes/Register.tsx";
+import LoginPage from "./routes/Login.tsx";
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <App />,
     children: [
-      { index: true, element: <ThreadList /> },
-      { path: "thread/:id", element: <ThreadDetail /> },
-      { path: "new", element: <CreateThread /> },
+      
+      { index: true, element: <ThreadListPage /> },
+
+      
+      { path: "thread/:id", element: <ThreadDetailPage /> },
+
+      // Create, login, register
+      { path: "new", element: <CreateThreadPage /> },
+      { path: "register", element: <RegisterPage /> },
+      { path: "login", element: <LoginPage /> },
     ],
   },
 ]);

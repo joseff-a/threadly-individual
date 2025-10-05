@@ -60,7 +60,6 @@ nav a.active, nav a:hover { background:var(--card); }
 .comment.accepted p { font-weight: 500; }
 
 header .wordmark {
-  
   font-size: 24px !important;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -76,8 +75,53 @@ select {
   font-family: inherit;
 }
 
-/* style the dropdown options too */
 select option {
   background-color: var(--card);
   color: var(--text);
+}
+
+.pillButton {
+  display: inline-block;
+  padding: 2px 14px;
+  border-radius: 999px;
+  border: 1px solid #555;
+  background-color: #222e50;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  text-decoration: none;
+}
+
+.pillButton:hover {
+  background-color: #2e3d6c; /* hover shade */
+}
+
+/* lock/unlock colors */
+.pillButton.lock {
+  background-color: #2e3d6c;
+}
+
+.pillButton.unlock {
+  background-color: #6c2e2e;
+}
+
+.pillButton.logout {
+  background-color: #241833;
+}
+
+.tagRow {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.tagPill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid #555;
+  background: #222e50;
+  color: #fff;
+  font-size: 12px;
 }
